@@ -1,0 +1,112 @@
+# The required status check on main. It fails a pull request that changes
+# anything outside plugins/securelayer/, that leaves that folder holding a
+# different set of files than plugins/securelayer.files lists on the base
+# branch, or that adds a symlink, an executable, a shebang or a launcher-shaped
+# name. One folder may hold .py files: the account check's scripts/.
+# Owned here, not in Secure Layer's private source, so a bug in the build that
+# generates the plugin cannot also weaken this gate.
+name: plugin-allowlist
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-allowlist:
+    name: plugin-allowlist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request with the base branch history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: plugin-allowlist
+        shell: bash
+        run: |
+          folder="plugins/securelayer"
+          list="plugins/securelayer.files"
+          base="origin/${GITHUB_BASE_REF}"
+          # Copied from Secure Layer's build (FORBIDDEN_FOLDERS, LAUNCHER_FILE).
+          forbidden_folders="bin hooks scripts monitors commands agents"
+          launcher_ext="sh bash zsh fish cmd bat ps1 exe js mjs cjs ts py rb pl"
+          # The one exception, copied from the same build (SCRIPTS_EXCEPTION):
+          # files ending in .py directly in this folder, and nothing else there.
+          scripts_folder="skills/account-check/scripts"
+          scripts_ext="py"
+          problems=0
+          fail() {
+            echo "::error::$1"
+            problems=$((problems + 1))
+          }
+          sorted() {
+            printf '%s\n' "$1" | sed '/^$/d' | LC_ALL=C sort
+          }
+
+          # 1. Nothing outside the plugin folder changes. Renames count as a
+          # delete and an add, so a file moved in from outside is seen.
+          changed="$(git -c core.quotePath=false diff --no-renames --name-only "$base...HEAD")"
+          while IFS= read -r path; do
+            case "$path" in
+              "") ;;
+              "$folder"/*) ;;
+              *) fail "changes a path outside $folder/: $path" ;;
+            esac
+          done <<< "$changed"
+
+          # 2. The folder holds exactly the files the base branch's list names.
+          expected="$(git show "$base:$list")" || {
+            echo "::error::$list is missing on $GITHUB_BASE_REF"
+            exit 1
+          }
+          actual="$(git -c core.quotePath=false ls-tree -r --name-only HEAD -- "$folder/")"
+          while IFS= read -r path; do
+            if [ -n "$path" ]; then fail "not in $list: $path"; fi
+          done <<< "$(LC_ALL=C comm -13 <(sorted "$expected") <(sorted "$actual"))"
+          while IFS= read -r path; do
+            if [ -n "$path" ]; then fail "listed in $list but missing: $path"; fi
+          done <<< "$(LC_ALL=C comm -23 <(sorted "$expected") <(sorted "$actual"))"
+
+          # 3. Every file is a plain, non-executable file with no shebang and
+          # a name that cannot launch anything, but for the one exception.
+          tab="$(printf '\t')"
+          tree="$(git -c core.quotePath=false ls-tree -r HEAD -- "$folder/")"
+          while IFS= read -r entry; do
+            if [ -z "$entry" ]; then continue; fi
+            mode="${entry%% *}"
+            path="${entry#*"$tab"}"
+            case "$mode" in
+              100644) ;;
+              100755) fail "executable file: $path" ;;
+              120000) fail "symlink: $path" ;;
+              *) fail "not a regular file (mode $mode): $path" ;;
+            esac
+            rel="${path#"$folder"/}"
+            name="${rel##*/}"
+            ext="$(printf '%s' "${name##*.}" | tr '[:upper:]' '[:lower:]')"
+            if [ "$mode" = 100644 ] && [ "$(LC_ALL=C head -c 2 -- "$path")" = "#!" ]; then
+              fail "launcher (shebang): $path"
+            fi
+            if [ "${rel%/*}" = "$scripts_folder" ] && [ "${name%."$scripts_ext"}" != "$name" ] && [ -n "${name%."$scripts_ext"}" ]; then
+              continue
+            fi
+            for d in $forbidden_folders; do
+              case "/$rel" in
+                */"$d"/*) fail "launcher, hook or bin folder: $path" ;;
+              esac
+            done
+            if [ "${name##*.}" != "$name" ]; then
+              for e in $launcher_ext; do
+                if [ "$ext" = "$e" ]; then fail "launcher-shaped file name: $path"; fi
+              done
+            fi
+          done <<< "$tree"
+
+          if [ "$problems" -gt 0 ]; then
+            echo "plugin-allowlist: $problems problem(s); a release may change $folder/ only, file for file as $list lists it"
+            exit 1
+          fi
+          echo "plugin-allowlist: only $folder/ changes, and it holds exactly the files in $list"

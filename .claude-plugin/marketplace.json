@@ -1,0 +1,17 @@
+{
+  "name": "securelayer-app",
+  "description": "Secure Layer's agent plugins.",
+  "owner": {
+    "name": "Secure Layer",
+    "url": "https://securelayer.app"
+  },
+  "plugins": [
+    {
+      "name": "securelayer",
+      "source": "./plugins/securelayer",
+      "description": "Account Check for AWS. Your assistant checks the security settings of your AWS account with a read-only script that runs on your machine, then shows the report the script writes.",
+      "homepage": "https://securelayer.app",
+      "category": "security"
+    }
+  ]
+}

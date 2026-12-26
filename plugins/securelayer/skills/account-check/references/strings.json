@@ -1,0 +1,900 @@
+{
+  "product": {
+    "name": {
+      "fr": "État des lieux AWS",
+      "en": "Account Check for AWS"
+    }
+  },
+  "status": {
+    "ok": {
+      "fr": "Correct",
+      "en": "Passed"
+    },
+    "to_fix": {
+      "fr": "À corriger",
+      "en": "To fix"
+    },
+    "not_checked": {
+      "fr": "Non vérifié",
+      "en": "Not checked"
+    },
+    "not_applicable": {
+      "fr": "Non applicable",
+      "en": "Not applicable"
+    }
+  },
+  "reason": {
+    "no_permission": {
+      "fr": "permission manquante",
+      "en": "missing permission"
+    },
+    "read_only_role": {
+      "fr": "le rôle en lecture seule n'a pas accès à ce réglage",
+      "en": "the read-only role cannot read this setting"
+    },
+    "organisation_policy": {
+      "fr": "lecture refusée par une politique de votre organisation AWS",
+      "en": "read refused by a policy of your AWS organisation"
+    },
+    "other_account": {
+      "fr": "le journal de suivi envoie ses fichiers dans un bucket d'un autre compte, souvent le compte d'archivage des journaux de votre organisation. L'outil ne peut pas lire ce bucket depuis ce compte-ci, quels que soient les droits du rôle. Regardez-le depuis ce compte-là",
+      "en": "the trail sends its files to a bucket in another account, often your organisation's log archive account. This check cannot read that bucket from this account, whatever the role is allowed to do. Look at it from that account"
+    },
+    "service_off": {
+      "fr": "service non activé",
+      "en": "service not enabled"
+    },
+    "timeout": {
+      "fr": "pas de réponse dans le délai",
+      "en": "no answer in time"
+    },
+    "rds_custom_oracle_ends": {
+      "fr": "AWS arrête RDS Custom pour Oracle le {custom_oracle_shutdown_fr}. Après cette date, sa console et ses bases de données ne sont plus accessibles. Planifiez la migration dès maintenant. AWS recommande de passer à Oracle sur Amazon EC2",
+      "en": "AWS ends RDS Custom for Oracle on {custom_oracle_shutdown_en}. After that day, its console and its databases can no longer be reached. Plan the migration now. AWS recommends moving to Oracle on Amazon EC2"
+    },
+    "not_in_table": {
+      "fr": "cette version ne figure pas dans les dates de fin de support connues de l'outil. Cherchez-la dans la documentation AWS du service",
+      "en": "this version is not in the end-of-support dates this check knows. Look it up in the AWS documentation of the service"
+    },
+    "table_too_old": {
+      "fr": "les dates de fin de support que connaît l'outil sont trop anciennes pour se prononcer. Mettez-le à jour, puis relancez-le",
+      "en": "the end-of-support dates this check knows are too old to judge by. Update it, then run it again"
+    },
+    "administrator": {
+      "fr": "le compte administrateur GuardDuty de votre organisation décide de ce point, et l'outil ne le voit pas. Vérifiez-le dans ce compte",
+      "en": "your GuardDuty administrator account controls this, and this check does not see it. Check it in that account"
+    },
+    "no_detector": {
+      "fr": "GuardDuty est activé et ne signale aucun résultat actuel de gravité élevée ou critique là où il a un détecteur. Les régions citées n'en ont pas, il n'y a donc rien à y lire",
+      "en": "GuardDuty is on and reports no current finding of high or critical severity where it has a detector. The regions named have none, so there is nothing to read there"
+    },
+    "budget_scope": {
+      "fr": "un budget envoie bien une alerte sur les dépenses réelles, mais il porte sur une autre vue de facturation que la vue principale, ou il est filtré par type de frais, par exemple pour écarter les crédits ou les remboursements, ou il mesure autre chose qu'un coût facturé, par exemple des heures ou une quantité d'utilisation. L'outil ne lit ni le contenu d'une vue ni les valeurs d'un filtre, donc il ne peut pas dire si ce budget suit toute la facture. Dans Budgets, ouvrez-le et regardez sa vue de facturation, ses filtres et ce qu'il mesure",
+      "en": "a budget does send an alert on actual spend, but it is on a billing view other than the primary one, or it is filtered by charge type, for example to leave out credits or refunds, or it measures something other than a billed cost, for example hours or an amount of usage. This check reads neither what a view holds nor the values of a filter, so it cannot tell whether that budget follows the whole bill. In Budgets, open it and look at its billing view, its filters and what it measures"
+    },
+    "other": {
+      "fr": "erreur à la lecture",
+      "en": "read error"
+    }
+  },
+  "cli": {
+    "identity": {
+      "fr": "AWS n'a pas reconnu la session : vérifiez que l'AWS CLI est connectée au compte à contrôler.",
+      "en": "AWS did not recognise the session: check that the AWS CLI is signed in to the account to check."
+    },
+    "aws_missing": {
+      "fr": "La commande aws (AWS CLI) est introuvable.",
+      "en": "The aws command (AWS CLI) was not found."
+    },
+    "share_codes_unreadable": {
+      "fr": "Le fichier de codes à partager n'est pas lisible : les autres fichiers sont écrits, la copie à partager ne l'est pas. Corrigez ou déplacez ce fichier, il garde la correspondance entre les noms et les codes.",
+      "en": "The share codes file cannot be read: the other files are written, the copy to share is not. Fix or move that file, it keeps which name has which code."
+    },
+    "answers_identity": {
+      "fr": "AWS n'a pas reconnu la session du serveur MCP AWS : vérifiez la connexion, le profil ou les identifiants qu'il utilise, puis recommencez avec --answers start.",
+      "en": "AWS did not recognise the session of the AWS MCP server: check the sign-in, the profile or the credentials it uses, then start again with --answers start."
+    },
+    "answers_not_started": {
+      "fr": "Aucune lecture n'est en cours, ou elle est trop ancienne pour refléter l'état actuel du compte : commencez avec --answers start.",
+      "en": "No reading is in progress, or it is too old to show the account as it is today: begin with --answers start."
+    },
+    "answers_folder": {
+      "fr": "Le dossier « answers » contient des fichiers que le script n'a pas créés : déplacez-le, ou choisissez un autre dossier avec --out.",
+      "en": "The \"answers\" folder holds files the script did not make: move it, or choose another folder with --out."
+    },
+    "evidence_unreadable": {
+      "fr": "Ce fichier n'est pas un relevé que cette version sait lire.",
+      "en": "This file is not a record this version can read."
+    },
+    "call_not_listed": {
+      "fr": "Le script a refusé une commande que son catalogue ne liste pas, et s'est arrêté sans la lancer. C'est une erreur du script : rien n'a été modifié dans votre compte.",
+      "en": "The check refused a command its catalog does not list, and stopped without running it. This is a fault in the check: nothing in your account was changed."
+    }
+  },
+  "report": {
+    "colon": {
+      "fr": " : ",
+      "en": ": "
+    },
+    "since_heading": {
+      "fr": "Depuis le dernier rapport",
+      "en": "Since the last report"
+    },
+    "since_new": {
+      "fr": "Nouveau depuis",
+      "en": "New since"
+    },
+    "since_open": {
+      "fr": "Toujours à corriger",
+      "en": "Still to fix"
+    },
+    "since_added": {
+      "fr": "Nouveau dans cette version",
+      "en": "New in this version"
+    },
+    "since_last_one": {
+      "fr": "La liste est à la fin du rapport.",
+      "en": "The list is at the end of the report."
+    },
+    "since_last_many": {
+      "fr": "Les listes sont à la fin du rapport.",
+      "en": "The lists are at the end of the report."
+    },
+    "since_unread_now": {
+      "fr": "non relu cette fois",
+      "en": "not read this time"
+    },
+    "fix_heading": {
+      "fr": "À faire en premier",
+      "en": "Fix next"
+    },
+    "order_name": {
+      "fr": "Les {n} points à corriger, dans l'ordre",
+      "en": "The {n} things to fix, in order"
+    },
+    "fix_why": {
+      "fr": "Pourquoi",
+      "en": "Why"
+    },
+    "fix_how": {
+      "fr": "Comment",
+      "en": "How"
+    },
+    "unread_heading": {
+      "fr": "Non vérifié, et pourquoi",
+      "en": "Not checked, and why"
+    },
+    "unread_calls": {
+      "fr": "Lecture concernée",
+      "en": "Read concerned"
+    },
+    "by_hand_instead": {
+      "fr": "Vérifiez-le à la main.",
+      "en": "Check it by hand."
+    },
+    "deeper_heading": {
+      "fr": "Pour aller plus loin par vous-même",
+      "en": "Go deeper yourself"
+    },
+    "deeper_intro": {
+      "fr": "Des questions auxquelles seule une personne peut répondre. Elles ne sont pas comptées.",
+      "en": "Questions only a person can answer. They are not counted."
+    },
+    "deeper_niche_heading": {
+      "fr": "Selon votre activité",
+      "en": "Depending on what you do"
+    },
+    "review_heading": {
+      "fr": "Ce qu'une revue ajoute",
+      "en": "What a review adds"
+    },
+    "and": {
+      "fr": " et ",
+      "en": " and "
+    },
+    "account_line": {
+      "fr": "Compte {account}, {date}",
+      "en": "Account {account}, {date}"
+    },
+    "lead_many": {
+      "fr": "{n} points à corriger. Commencez par les {first} ci-dessous.",
+      "en": "{n} things to fix. Start with the {first} below."
+    },
+    "lead_few": {
+      "fr": "{n} points à corriger.",
+      "en": "{n} things to fix."
+    },
+    "lead_one": {
+      "fr": "{n} point à corriger.",
+      "en": "{n} thing to fix."
+    },
+    "lead_none": {
+      "fr": "Rien à corriger parmi les points qui ont pu être vérifiés.",
+      "en": "Nothing to fix among the checks that could be read."
+    },
+    "lead_unread": {
+      "fr": "Aucun point n'a pu être vérifié. La raison est donnée plus bas.",
+      "en": "No check could be read. The reason is further down."
+    },
+    "ok_many": {
+      "fr": "{n} points sont corrects.",
+      "en": "{n} checks passed."
+    },
+    "ok_one": {
+      "fr": "{n} point est correct.",
+      "en": "{n} check passed."
+    },
+    "unread_many": {
+      "fr": "{n} n'ont pas pu être vérifiés, la raison est donnée plus bas.",
+      "en": "{n} could not be read, the reason is further down."
+    },
+    "unread_one": {
+      "fr": "{n} n'a pas pu être vérifié, la raison est donnée plus bas.",
+      "en": "{n} could not be read, the reason is further down."
+    },
+    "na_many": {
+      "fr": "{n} ne concernent pas votre compte.",
+      "en": "{n} do not apply to your account."
+    },
+    "na_one": {
+      "fr": "{n} ne concerne pas votre compte.",
+      "en": "{n} does not apply to your account."
+    },
+    "management_note": {
+      "fr": "Ce compte est le compte de gestion d'une organisation AWS. Ce rapport ne couvre que lui : chaque autre compte de l'organisation se vérifie à part.",
+      "en": "This account is the management account of an AWS organisation. This report covers this account only: each other account of the organisation is checked on its own."
+    },
+    "share_note": {
+      "fr": "Dans cette copie, un code remplace chaque nom de votre compte. Le même nom garde le même code d'un rapport à l'autre.",
+      "en": "In this copy, a code replaces each name from your account. The same name keeps the same code from one report to the next."
+    },
+    "since_compared": {
+      "fr": "Comparé au rapport du {date}.",
+      "en": "Compared with the report of {date}."
+    },
+    "since_unreadable": {
+      "fr": "Le rapport du {date} n'a pas été comparé : il vient d'une autre version du script, dont celle-ci ne lit pas les résultats.",
+      "en": "The report of {date} was not compared: it comes from another version of the check, whose results this one does not read."
+    },
+    "since_nothing": {
+      "fr": "Rien n'a changé depuis.",
+      "en": "Nothing has changed since."
+    },
+    "since_fixed": {
+      "fr": "Corrigé depuis",
+      "en": "Fixed since"
+    },
+    "rest_heading": {
+      "fr": "À corriger ensuite",
+      "en": "Fix after that"
+    },
+    "rest_many": {
+      "fr": "Ces {n} points comptent aussi, mais peuvent attendre que les {first} premiers soient faits.",
+      "en": "These {n} matter too, but can wait until the first {first} are done."
+    },
+    "rest_one": {
+      "fr": "Ce point compte aussi, mais peut attendre que les {first} premiers soient faits.",
+      "en": "This one matters too, but can wait until the first {first} are done."
+    },
+    "fix_where": {
+      "fr": "Où",
+      "en": "Where"
+    },
+    "based_on": {
+      "fr": "Ce point s'appuie sur les guides de sécurité {bodies}.",
+      "en": "This check is based on security guides from {bodies}."
+    },
+    "ok_heading": {
+      "fr": "Déjà correct",
+      "en": "Passed checks"
+    },
+    "more_places": {
+      "fr": "et {n} de plus",
+      "en": "and {n} more"
+    },
+    "list_built_note": {
+      "fr": "Cette liste vient d'un relevé qu'AWS a fait le {time}. AWS le refait toutes les quatre heures au plus : un changement plus récent n'y figure pas encore.",
+      "en": "This list comes from a report AWS made on {time}. AWS makes a new one every four hours at most: a more recent change is not in it yet."
+    },
+    "moment": {
+      "fr": "{date} à {time} UTC",
+      "en": "{date} at {time} UTC"
+    },
+    "about_heading": {
+      "fr": "Sur ce rapport",
+      "en": "About this report"
+    },
+    "about_read": {
+      "fr": "Lu le {date}.",
+      "en": "Read on {date}."
+    },
+    "about_read_in": {
+      "fr": "Lu le {date} dans {regions}.",
+      "en": "Read on {date} in {regions}."
+    },
+    "about_closed_many": {
+      "fr": "{n} autres régions sont fermées par votre organisation et n'ont pas été lues.",
+      "en": "{n} other regions are closed by your organisation and were not read."
+    },
+    "about_closed_one": {
+      "fr": "{n} autre région est fermée par votre organisation et n'a pas été lue.",
+      "en": "{n} other region is closed by your organisation and was not read."
+    },
+    "about_again": {
+      "fr": "Relancez l'État des lieux après vos corrections : le prochain rapport montrera ce qui a changé.",
+      "en": "Run the check again after your fixes: the next report will show what changed."
+    },
+    "about_names": {
+      "fr": "Ce rapport contient des noms de votre compte. Pour le transmettre, demandez la copie à partager, ou relancez le script avec {option}.",
+      "en": "This report holds names from your account. To pass it on, ask for the copy to share, or run the script again with {option}."
+    },
+    "about_evidence": {
+      "fr": "Gardez pour vous le fichier {file} : il contient les réponses d'AWS.",
+      "en": "Keep the file {file} to yourself: it holds the answers from AWS."
+    },
+    "about_share_files": {
+      "fr": "Gardez pour vous les fichiers {file} et {keys} : ils contiennent les vrais noms.",
+      "en": "Keep the files {file} and {keys} to yourself: they hold the real names."
+    },
+    "about_na_many": {
+      "fr": "Les {n} points qui ne concernent pas votre compte",
+      "en": "The {n} checks that do not apply to your account"
+    },
+    "about_na_one": {
+      "fr": "Le point qui ne concerne pas votre compte",
+      "en": "The check that does not apply to your account"
+    }
+  },
+  "sources": {
+    "aws-ssb": {
+      "fr": "d'AWS",
+      "en": "AWS"
+    },
+    "aws-sh": {
+      "fr": "d'AWS",
+      "en": "AWS"
+    },
+    "well-architected": {
+      "fr": "d'AWS",
+      "en": "AWS"
+    },
+    "nist": {
+      "fr": "du NIST",
+      "en": "NIST"
+    },
+    "cert-fr": {
+      "fr": "du CERT-FR",
+      "en": "CERT-FR"
+    },
+    "enisa": {
+      "fr": "de l'ENISA",
+      "en": "ENISA"
+    }
+  },
+  "page": {
+    "title": {
+      "fr": "Ce que lit l'État des lieux AWS",
+      "en": "What Account Check for AWS reads"
+    },
+    "intro": {
+      "fr": "L'État des lieux AWS lit les réglages de votre compte et écrit un rapport. Il ne modifie rien et n'envoie rien à Secure Layer.",
+      "en": "Account Check for AWS reads your account's settings and writes a report. It changes nothing and sends nothing to Secure Layer."
+    },
+    "counts": {
+      "fr": "Il compte {checks} points et fait {calls} sortes d'appels à AWS, tous listés ci-dessous.",
+      "en": "It holds {checks} checks and makes {calls} kinds of call to AWS, all listed below."
+    },
+    "permission_heading": {
+      "fr": "La permission demandée",
+      "en": "The permission asked"
+    },
+    "permission": {
+      "fr": "Donnez-lui la politique {policy} d'AWS ({arn}), qui permet de lire les réglages, pas de les modifier.",
+      "en": "Give it AWS's {policy} policy ({arn}), which can read settings and cannot change them."
+    },
+    "options": {
+      "fr": "Chaque commande reçoit aussi sa région et ces options :",
+      "en": "Every command also gets its region and these options:"
+    },
+    "setup_heading": {
+      "fr": "Avant les points",
+      "en": "Before the checks"
+    },
+    "setup_intro": {
+      "fr": "Ces appels lisent qui est connecté et quelles régions sont actives.",
+      "en": "These calls read who is signed in and which regions are enabled."
+    },
+    "checks_heading": {
+      "fr": "Les points, un par un",
+      "en": "The checks, one by one"
+    },
+    "why": {
+      "fr": "Pourquoi",
+      "en": "Why"
+    },
+    "col_command": {
+      "fr": "Commande",
+      "en": "Command"
+    },
+    "col_action": {
+      "fr": "Action IAM",
+      "en": "IAM action"
+    },
+    "col_scope": {
+      "fr": "Portée",
+      "en": "Scope"
+    },
+    "col_note": {
+      "fr": "Remarque",
+      "en": "Note"
+    },
+    "scope_global": {
+      "fr": "une fois",
+      "en": "once"
+    },
+    "scope_region": {
+      "fr": "par région active",
+      "en": "per enabled region"
+    },
+    "each": {
+      "Buckets": {
+        "fr": "par bucket",
+        "en": "per bucket"
+      },
+      "trailList": {
+        "fr": "par journal de suivi",
+        "en": "per trail"
+      },
+      "PolicyGroups": {
+        "fr": "par groupe qui détient la politique",
+        "en": "per group that holds the policy"
+      },
+      "DBSnapshots": {
+        "fr": "par instantané manuel de base de données",
+        "en": "per manual database snapshot"
+      },
+      "DBClusterSnapshots": {
+        "fr": "par instantané manuel de cluster",
+        "en": "per manual cluster snapshot"
+      },
+      "DetectorIds": {
+        "fr": "par détecteur",
+        "en": "per detector"
+      },
+      "QueueUrls": {
+        "fr": "par file d'attente",
+        "en": "per queue"
+      },
+      "Topics": {
+        "fr": "par rubrique",
+        "en": "per topic"
+      },
+      "Rules": {
+        "fr": "par règle",
+        "en": "per rule"
+      },
+      "BackupPlansList": {
+        "fr": "par plan de sauvegarde",
+        "en": "per backup plan"
+      },
+      "clusters": {
+        "fr": "par cluster",
+        "en": "per cluster"
+      },
+      "DomainNames": {
+        "fr": "par domaine de recherche",
+        "en": "per search domain"
+      },
+      "TableNames": {
+        "fr": "par table",
+        "en": "per table"
+      },
+      "LoadBalancers": {
+        "fr": "par équilibreur de charge",
+        "en": "per load balancer"
+      },
+      "Listeners": {
+        "fr": "par écouteur",
+        "en": "per listener"
+      },
+      "Functions": {
+        "fr": "par fonction",
+        "en": "per function"
+      }
+    },
+    "in_home_region": {
+      "fr": "dans sa région d'origine",
+      "en": "in its home region"
+    },
+    "skip": {
+      "fr": "seulement si {call} ne montre pas tous ces réglages actifs : {keys}",
+      "en": "only when {call} does not show all of these settings on: {keys}"
+    },
+    "skip_elsewhere": {
+      "fr": "La commande n'est pas lancée si {call} montre que ce compte n'est pas le compte de gestion d'une organisation.",
+      "en": "The command is not run when {call} shows that this account is not the management account of an organisation."
+    },
+    "where": {
+      "fr": "Seulement pour les éléments dont {field} nomme {has} comme {key}.",
+      "en": "Only for the items whose {field} names {has} as its {key}."
+    },
+    "keep": {
+      "fr": "Garde seulement {fields} : le reste de la réponse est retiré avant d'être écrit.",
+      "en": "Keeps only {fields}: the rest of the answer is removed before it is written."
+    },
+    "needs": {
+      "fr": "SecurityAudit n'accorde pas {actions}. Avec cette seule politique, le rapport ne peut pas se prononcer sur ce point, et il indique où le vérifier dans la console AWS.",
+      "en": "SecurityAudit does not grant {actions}. With that policy alone, the report cannot judge this check, and says where to look in the AWS console."
+    },
+    "never_heading": {
+      "fr": "Ce que le script ne lit jamais",
+      "en": "What the check never reads"
+    },
+    "never_intro": {
+      "fr": "Un test du script échoue dès qu'un appel touche l'une de ces actions.",
+      "en": "A test of the check fails as soon as a call touches one of these actions."
+    },
+    "never_actions": {
+      "fr": "Actions",
+      "en": "Actions"
+    },
+    "never_except": {
+      "fr": "Sauf ces lectures, nommées une par une :",
+      "en": "Except these reads, named one by one:"
+    },
+    "nothing_heading": {
+      "fr": "Où vont ces réponses",
+      "en": "Where the answers go"
+    },
+    "nothing": {
+      "fr": "Le script n'envoie rien à personne : il ne parle qu'à AWS, et ses fichiers restent chez vous. Il n'installe rien et ne se met pas à jour tout seul. Si Claude Code vous montre le rapport, son texte passe par votre session Claude.",
+      "en": "The check sends nothing to anyone: it only talks to AWS, and its files stay with you. It installs nothing and does not update itself. If Claude Code shows you the report, its text goes through your Claude session."
+    },
+    "nothing_mcp": {
+      "fr": "Il y a une exception. Si l'AWS CLI est absente, trop ancienne ou non connectée, un assistant qui dispose d'un serveur MCP AWS peut faire ces mêmes appels à la place du script. Les réponses complètes d'AWS passent alors par l'assistant, donc par le fournisseur de son modèle, y compris ce que le script retire habituellement : les valeurs des variables d'environnement de vos fonctions Lambda, les montants de vos budgets, les adresses de vos contacts. L'assistant les enregistre sur votre machine pour le script, qui supprime ces fichiers dès que son relevé est écrit. L'assistant doit vous prévenir et attendre votre accord avant de commencer.",
+      "en": "There is one exception. If the AWS CLI is missing, too old or not signed in, an assistant that has an AWS MCP server can make the same calls in the script's place. AWS's full answers then pass through the assistant, and so through the provider of its model, including what the script usually removes: the values of your Lambda environment variables, the amounts of your budgets, the addresses of your contacts. The assistant saves them on your machine for the script, which deletes those files as soon as its own record is written. The assistant has to tell you this and wait for your yes before it starts."
+    },
+    "limits": {
+      "fr": "Ce que ce point lit",
+      "en": "What this check reads"
+    }
+  },
+  "months": {
+    "fr": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "en": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "places": {
+    "region_one": {
+      "fr": "région {regions}",
+      "en": "region {regions}"
+    },
+    "region_many": {
+      "fr": "régions {regions}",
+      "en": "regions {regions}"
+    },
+    "in_region_one": {
+      "fr": "la région {regions}",
+      "en": "region {regions}"
+    },
+    "in_region_many": {
+      "fr": "les régions {regions}",
+      "en": "regions {regions}"
+    },
+    "port_one": {
+      "fr": "port {ports}",
+      "en": "port {ports}"
+    },
+    "port_many": {
+      "fr": "ports {ports}",
+      "en": "ports {ports}"
+    },
+    "key": {
+      "fr": "clé d'accès {n}",
+      "en": "access key {n}"
+    },
+    "whole": {
+      "security-contact:none": {
+        "fr": "aucun contact enregistré",
+        "en": "no contact on file"
+      },
+      "billing-contact:none": {
+        "fr": "aucun contact de facturation",
+        "en": "no billing contact"
+      },
+      "operations-contact:none": {
+        "fr": "aucun contact des opérations",
+        "en": "no operations contact"
+      },
+      "budget:none": {
+        "fr": "aucun budget",
+        "en": "no budget"
+      },
+      "anomaly-monitor:none": {
+        "fr": "aucun moniteur d'anomalies",
+        "en": "no anomaly monitor"
+      },
+      "anomaly-alert:none": {
+        "fr": "aucun abonnement aux alertes",
+        "en": "no alert subscription"
+      },
+      "backup-plan:none": {
+        "fr": "aucun plan de sauvegarde",
+        "en": "no backup plan"
+      },
+      "backup:none-yet": {
+        "fr": "aucune sauvegarde pour l'instant",
+        "en": "no backup yet"
+      },
+      "backup:newest-too-old": {
+        "fr": "la sauvegarde la plus récente est trop ancienne",
+        "en": "the newest backup is too old"
+      },
+      "organization:none": {
+        "fr": "aucune organisation AWS",
+        "en": "no AWS organisation"
+      },
+      "organization:one-account": {
+        "fr": "une organisation qui n'a qu'un compte",
+        "en": "an organisation with a single account"
+      },
+      "password-policy:none": {
+        "fr": "aucune politique de mot de passe",
+        "en": "no password policy"
+      },
+      "password-policy:short": {
+        "fr": "une longueur minimale trop courte",
+        "en": "a minimum length that is too short"
+      },
+      "root:access-key": {
+        "fr": "une clé d'accès de l'utilisateur root",
+        "en": "an access key of the root user"
+      },
+      "root:no-mfa": {
+        "fr": "aucun dispositif MFA sur l'utilisateur root",
+        "en": "no MFA on the root user"
+      },
+      "root:virtual-mfa": {
+        "fr": "une application d'authentification sur l'utilisateur root",
+        "en": "an authenticator app on the root user"
+      },
+      "root:signed-in-recently": {
+        "fr": "une connexion de l'utilisateur root",
+        "en": "a sign-in of the root user"
+      },
+      "root:key-used-recently": {
+        "fr": "une clé d'accès de l'utilisateur root",
+        "en": "an access key of the root user"
+      },
+      "trail:none-all-regions": {
+        "fr": "aucun journal de suivi ne couvre toutes les régions",
+        "en": "no trail covers every region"
+      },
+      "trail:not-logging": {
+        "fr": "aucun journal de suivi n'enregistre toutes les régions",
+        "en": "no trail records every region"
+      },
+      "service-control-policies:off": {
+        "fr": "politiques de contrôle des services désactivées",
+        "en": "service control policies turned off"
+      },
+      "service-control-policy:none-attached": {
+        "fr": "aucune politique de contrôle des services rattachée",
+        "en": "no service control policy attached"
+      }
+    },
+    "in_region": {
+      "guardduty-off": {
+        "fr": "",
+        "en": ""
+      },
+      "findings-not-sent": {
+        "fr": "",
+        "en": ""
+      },
+      "sent-to-administrator": {
+        "fr": "",
+        "en": ""
+      },
+      "access-analyzer-off": {
+        "fr": "",
+        "en": ""
+      },
+      "ebs-encryption-off": {
+        "fr": "",
+        "en": ""
+      },
+      "config-not-recording": {
+        "fr": "",
+        "en": ""
+      },
+      "security-hub-off": {
+        "fr": "",
+        "en": ""
+      },
+      "root-sign-in-not-sent": {
+        "fr": "",
+        "en": ""
+      },
+      "snapshot-sharing-open": {
+        "fr": "instantanés EBS",
+        "en": "EBS snapshots"
+      },
+      "image-sharing-open": {
+        "fr": "images de machine",
+        "en": "machine images"
+      },
+      "s3-protection-off": {
+        "fr": "protection S3",
+        "en": "S3 protection"
+      },
+      "s3-protection-unread": {
+        "fr": "protection S3",
+        "en": "S3 protection"
+      },
+      "runtime-monitoring-off": {
+        "fr": "Runtime Monitoring",
+        "en": "Runtime Monitoring"
+      },
+      "runtime-monitoring-unread": {
+        "fr": "Runtime Monitoring",
+        "en": "Runtime Monitoring"
+      },
+      "rds-protection-off": {
+        "fr": "protection RDS",
+        "en": "RDS protection"
+      },
+      "rds-protection-unread": {
+        "fr": "protection RDS",
+        "en": "RDS protection"
+      },
+      "malware-protection-off": {
+        "fr": "protection contre les logiciels malveillants",
+        "en": "malware protection"
+      },
+      "malware-protection-unread": {
+        "fr": "protection contre les logiciels malveillants",
+        "en": "malware protection"
+      },
+      "model-calls-not-logged": {
+        "fr": "",
+        "en": ""
+      }
+    },
+    "kinds": {
+      "account": {
+        "fr": "réglage du compte",
+        "en": "account setting"
+      },
+      "queue": {
+        "fr": "file d'attente",
+        "en": "queue"
+      },
+      "topic": {
+        "fr": "rubrique",
+        "en": "topic"
+      },
+      "load-balancer": {
+        "fr": "load balancer",
+        "en": "load balancer"
+      },
+      "cloudfront": {
+        "fr": "distribution CloudFront",
+        "en": "CloudFront distribution"
+      },
+      "eks": {
+        "fr": "cluster EKS",
+        "en": "EKS cluster"
+      },
+      "redshift": {
+        "fr": "cluster Redshift",
+        "en": "Redshift cluster"
+      },
+      "opensearch": {
+        "fr": "domaine OpenSearch",
+        "en": "OpenSearch domain"
+      },
+      "elasticache": {
+        "fr": "cache ElastiCache",
+        "en": "ElastiCache cache"
+      },
+      "rds": {
+        "fr": "base de données",
+        "en": "database"
+      }
+    },
+    "prefixes": {
+      "sg": {
+        "fr": "groupe de sécurité",
+        "en": "security group"
+      },
+      "i": {
+        "fr": "instance",
+        "en": "instance"
+      },
+      "snap": {
+        "fr": "instantané",
+        "en": "snapshot"
+      },
+      "ami": {
+        "fr": "image de machine",
+        "en": "machine image"
+      },
+      "vpc": {
+        "fr": "VPC",
+        "en": "VPC"
+      },
+      "subnet": {
+        "fr": "sous-réseau",
+        "en": "subnet"
+      },
+      "acl": {
+        "fr": "ACL réseau",
+        "en": "network ACL"
+      },
+      "vol": {
+        "fr": "volume",
+        "en": "volume"
+      },
+      "fs": {
+        "fr": "système de fichiers",
+        "en": "file system"
+      }
+    },
+    "details": {
+      "all": {
+        "fr": "tous les ports",
+        "en": "every port"
+      },
+      "password": {
+        "fr": "mot de passe",
+        "en": "password"
+      },
+      "key-only": {
+        "fr": "clé d'accès seule",
+        "en": "access key only"
+      },
+      "bedrock-key": {
+        "fr": "clé Bedrock",
+        "en": "Bedrock key"
+      },
+      "validation-off": {
+        "fr": "fichiers non validés",
+        "en": "files not validated"
+      },
+      "bucket-public": {
+        "fr": "bucket public",
+        "en": "public bucket"
+      }
+    },
+    "finding": {
+      "fr": "alerte",
+      "en": "alert"
+    }
+  }
+}

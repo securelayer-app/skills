@@ -1,0 +1,22 @@
+{
+  "name": "securelayer",
+  "displayName": "Secure Layer",
+  "version": "0.0.1",
+  "description": "Account Check for AWS. Your assistant checks the security settings of your AWS account with a read-only script that runs on your machine, then shows the report the script writes.",
+  "author": {
+    "name": "Secure Layer",
+    "url": "https://securelayer.app"
+  },
+  "homepage": "https://securelayer.app",
+  "repository": "https://github.com/securelayer-app/skills",
+  "license": "Apache-2.0",
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://securelayer.app/privacy",
+  "keywords": [
+    "aws",
+    "security",
+    "aws-account",
+    "account-check",
+    "well-architected"
+  ]
+}

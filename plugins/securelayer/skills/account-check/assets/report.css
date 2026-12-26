@@ -1,0 +1,561 @@
+/* The report's style sheet in the Secure Layer brand, in two parts. Generated: the tokens just below, by write-report-css.mjs from the brand tokens; never edited by hand. Hand-written: the rules after them, which take colours, type, spacing and radius from those tokens and never a literal. */
+/* One word has a colour: Passed, the verdict green. Not checked is said in ink, and no colour rates a problem: its place in the order does. */
+/* Faces are named in the tokens with their system fallback after them; fonts.css carries the two of the brand, so the file stays one offline page. */
+/* generated from the brand tokens by brand-foundations generate.mjs; edit the tokens, not this file */
+
+:root {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "BlinkMacSystemFont", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "BlinkMacSystemFont", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-utility: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "BlinkMacSystemFont", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+  --type-display: 600 46px/1.05 var(--font-display);
+  --type-display-letter-spacing: -0.92px;
+  --type-headline: 600 40px/1.1 var(--font-display);
+  --type-headline-letter-spacing: -0.6px;
+  --type-title: 600 22px/1.25 var(--font-display);
+  --type-title-letter-spacing: -0.11px;
+  --type-body: 400 16px/1.5 var(--font-body);
+  --type-body-letter-spacing: 0px;
+  --type-body-small: 400 14px/1.43 var(--font-body);
+  --type-body-small-letter-spacing: 0px;
+  --type-label: 600 15px/1 var(--font-body);
+  --type-label-letter-spacing: 0px;
+  --type-eyebrow: 600 12px/1.33 var(--font-display);
+  --type-eyebrow-letter-spacing: 1.2px;
+  --type-code: 500 13px/1.5 var(--font-utility);
+  --type-code-letter-spacing: 0px;
+  --type-app-kpi: 700 44px/1.1 var(--font-sans);
+  --type-app-kpi-letter-spacing: -0.44px;
+  --type-app-page-title: 600 30px/1.2 var(--font-sans);
+  --type-app-page-title-letter-spacing: -0.3px;
+  --type-app-section: 600 22px/1.3 var(--font-sans);
+  --type-app-section-letter-spacing: 0px;
+  --type-app-card-title: 600 17px/1.4 var(--font-sans);
+  --type-app-card-title-letter-spacing: 0px;
+  --type-app-body: 400 14px/1.55 var(--font-sans);
+  --type-app-body-letter-spacing: 0px;
+  --type-app-body-small: 400 13px/1.5 var(--font-sans);
+  --type-app-body-small-letter-spacing: 0px;
+  --type-app-label: 500 12px/1.4 var(--font-sans);
+  --type-app-label-letter-spacing: 0px;
+  --spacing: 0.25rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --radius: 0.5rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-control: 10px;
+  --radius-xl: 12px;
+  --radius-card: 14px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+  --size-content-max: 1200px;
+  --size-touch: 44px;
+  --size-sidebar: 256px;
+  --studio-bar-h: 2.75rem;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --duration-fast: 150ms;
+  --duration-moderate: 200ms;
+  --duration-overlay: 280ms;
+  --duration-pulse: 1500ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --shadow-2xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow-md: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.1);
+  --shadow-lg: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 4px 6px -1px hsl(0 0% 0% / 0.1);
+  --shadow-xl: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 8px 10px -1px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --brand-ground: oklch(0.979 0.0082 91.48);
+  --brand-surface: oklch(1 0 0);
+  --brand-ink: oklch(0.2678 0.0226 126.27);
+  --brand-ink-secondary: oklch(0.477 0.0213 124.36);
+  --brand-matcha-fill: oklch(0.8586 0.0661 121.89);
+  --brand-matcha-wash: oklch(0.9387 0.0379 120.1);
+  --brand-olive: oklch(0.5144 0.0885 124.67);
+  --brand-ink-on-matcha: oklch(0.3597 0.0569 123.58);
+  --brand-footer: oklch(0.2244 0.0174 122.78);
+  --background: oklch(0.9818 0.0054 95.0986);
+  --foreground: oklch(0.3438 0.0269 95.7226);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.1908 0.002 106.5859);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2671 0.0196 98.939);
+  --primary: oklch(0.47 0.135 39.0427);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9245 0.0138 92.9892);
+  --secondary-foreground: oklch(0.4334 0.0177 98.6048);
+  --muted: oklch(0.9341 0.0153 90.239);
+  --muted-foreground: oklch(0.47 0.0075 97.4233);
+  --accent: oklch(0.9245 0.0138 92.9892);
+  --accent-foreground: oklch(0.2671 0.0196 98.939);
+  --border: oklch(0.8847 0.0069 97.3627);
+  --input: oklch(0.7621 0.0156 98.3528);
+  --ring: oklch(0.47 0.135 39.0427);
+  --success: oklch(0.5126 0.114 158.89);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.5561 0.1271 59.77);
+  --warning-foreground: oklch(1 0 0);
+  --destructive: oklch(0.5177 0.1632 28.95);
+  --destructive-foreground: oklch(1 0 0);
+  --info: oklch(0.52 0.18 235);
+  --info-foreground: oklch(1 0 0);
+  --severity-critical: oklch(0.4 0.2 22);
+  --severity-critical-foreground: oklch(1 0 0);
+  --severity-high: oklch(0.52 0.22 32);
+  --severity-high-foreground: oklch(1 0 0);
+  --severity-medium: oklch(0.78 0.17 70);
+  --severity-medium-foreground: oklch(0.18 0 0);
+  --severity-low: oklch(0.92 0.09 95);
+  --severity-low-foreground: oklch(0.35 0.08 70);
+  --chart-1: oklch(0.5583 0.1276 42.9956);
+  --chart-2: oklch(0.6898 0.1581 290.4107);
+  --chart-3: oklch(0.8816 0.0276 93.128);
+  --chart-4: oklch(0.8822 0.0403 298.1792);
+  --chart-5: oklch(0.55 0.13 200);
+  --accent-star: oklch(0.83 0.17 90);
+  --sidebar: oklch(0.9663 0.008 98.8792);
+  --sidebar-foreground: oklch(0.359 0.0051 106.6524);
+  --sidebar-primary: oklch(0.47 0.135 39.0427);
+  --sidebar-primary-foreground: oklch(0.9881 0 0);
+  --sidebar-accent: oklch(0.9245 0.0138 92.9892);
+  --sidebar-accent-foreground: oklch(0.325 0 0);
+  --sidebar-border: oklch(0.9401 0 0);
+  --sidebar-ring: oklch(0.7731 0 0);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+:root {
+  --brand-ground: oklch(0.2244 0.0174 122.78);
+  --brand-surface: oklch(0.2678 0.0226 126.27);
+  --brand-ink: oklch(0.979 0.0082 91.48);
+  --brand-ink-secondary: var(--brand-matcha-fill);
+  --brand-matcha-fill: oklch(0.8586 0.0661 121.89);
+  --brand-matcha-wash: oklch(0.3597 0.0569 123.58);
+  --brand-olive: var(--brand-matcha-fill);
+  --brand-ink-on-matcha: oklch(0.3597 0.0569 123.58);
+  --brand-footer: oklch(0.16 0.012 122.78);
+  --background: oklch(0.2679 0.0036 106.6427);
+  --foreground: oklch(0.8074 0.0142 93.0137);
+  --card: oklch(0.3184 0.0176 341.4465);
+  --card-foreground: oklch(0.9818 0.0054 95.0986);
+  --popover: oklch(0.3085 0.0035 106.6039);
+  --popover-foreground: oklch(0.9211 0.004 106.4781);
+  --primary: oklch(0.75 0.13 38.7559);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.9818 0.0054 95.0986);
+  --secondary-foreground: oklch(0.3085 0.0035 106.6039);
+  --muted: oklch(0.2213 0.0038 106.707);
+  --muted-foreground: oklch(0.7713 0.0169 99.0657);
+  --accent: oklch(0.213 0.0078 95.4245);
+  --accent-foreground: oklch(0.9663 0.008 98.8792);
+  --border: oklch(0.3618 0.0101 106.8928);
+  --input: oklch(0.4336 0.0113 100.2195);
+  --ring: oklch(0.75 0.13 38.7559);
+  --success: oklch(0.72 0.16 152);
+  --success-foreground: oklch(0.15 0 0);
+  --warning: oklch(0.78 0.18 65);
+  --warning-foreground: oklch(0.15 0 0);
+  --destructive: oklch(0.75 0.2 28);
+  --destructive-foreground: oklch(0.15 0 0);
+  --info: oklch(0.75 0.16 235);
+  --info-foreground: oklch(0.15 0 0);
+  --severity-critical: oklch(0.45 0.2 22);
+  --severity-critical-foreground: oklch(0.98 0 0);
+  --severity-high: oklch(0.55 0.22 32);
+  --severity-high-foreground: oklch(0.98 0 0);
+  --severity-medium: oklch(0.76 0.17 70);
+  --severity-medium-foreground: oklch(0.15 0 0);
+  --severity-low: oklch(0.88 0.09 95);
+  --severity-low-foreground: oklch(0.3 0.08 70);
+  --chart-1: oklch(0.5583 0.1276 42.9956);
+  --chart-2: oklch(0.6898 0.1581 290.4107);
+  --chart-3: oklch(0.213 0.0078 95.4245);
+  --chart-4: oklch(0.3074 0.0516 289.323);
+  --chart-5: oklch(0.65 0.13 200);
+  --accent-star: oklch(0.85 0.17 90);
+  --sidebar: oklch(0.2357 0.0024 67.7077);
+  --sidebar-foreground: oklch(0.8074 0.0142 93.0137);
+  --sidebar-primary: oklch(0.325 0 0);
+  --sidebar-primary-foreground: oklch(0.9881 0 0);
+  --sidebar-accent: oklch(0.168 0.002 106.6177);
+  --sidebar-accent-foreground: oklch(0.8074 0.0142 93.0137);
+  --sidebar-border: oklch(0.9401 0 0);
+  --sidebar-ring: oklch(0.7731 0 0);
+}
+}
+/* end of the generated tokens: tokens 5e03e71e5e44, block 69c9d89d7d29 */
+/* Every colour, space, radius, font and type step below is a token. The lengths typed here are the measure of running
+   text (ch), hairlines (1 px, 2 px), the breakpoints (a media query cannot read a token) and the paper's margins.
+
+   One text edge runs down the page: numbers and labels stand in a gutter, everything to read starts after it.
+   The order is told by the size of the numbers: the first is the largest, the next four are smaller, the rest
+   have the size of the text. Nothing else says that a problem comes first, and no colour rates one.
+   Titles step down with them: problem 1 has the title size, 2 to 5 the middle one, the rest the text's.
+
+   Quiet text is --muted-foreground, not --brand-ink-secondary: in the dark theme that one is the matcha fill. */
+
+:root {
+  --quiet: var(--muted-foreground);
+  --gutter: calc(var(--space-20) + var(--space-2));
+  --gutter-gap: var(--space-3);
+  --margin-col: calc(var(--space-24) + var(--space-20));
+  --measure: 54ch;
+  --tap: var(--space-8);
+  --picked-out: var(--space-6); /* how far the ground of the picked problem runs past its text */
+  --rows: 0; /* the side list: how many problems, and how many lines their titles take; each page writes its own */
+  --lines: 0;
+  --middle: calc(var(--space-6) * 0.75); /* 18 px, between the text and the titles */
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--brand-ground); }
+body { margin: 0; background: var(--brand-ground); color: var(--brand-ink); font: var(--type-body); font-kerning: normal; }
+main {
+  max-width: calc(var(--size-content-max) + var(--space-4));
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-8) var(--space-20);
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
+p, li, dd { text-wrap: pretty; overflow-wrap: anywhere; }
+h1 { font: var(--type-headline); letter-spacing: var(--type-headline-letter-spacing); }
+h2 { font: var(--type-title); letter-spacing: var(--type-title-letter-spacing); }
+summary, summary h3, .unread h3 { font: var(--type-body); font-family: var(--font-display); font-weight: 600; }
+a { color: var(--brand-olive); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+::selection { background: var(--brand-matcha-fill); color: var(--brand-ink-on-matcha); }
+:focus-visible { outline: 2px solid var(--brand-olive); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+/* a date, a region, a short name: never cut at a line's end */
+.whole { white-space: nowrap; }
+
+/* where a link to a closed row lands: the top of the row */
+.target { position: absolute; top: 0; }
+.closed, .about .fold, .block.ok { position: relative; }
+
+/* a name from the account, or its code */
+code {
+  font: var(--type-code);
+  letter-spacing: var(--type-code-letter-spacing);
+  font-variant-ligatures: none;
+  background: var(--brand-matcha-wash);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-1);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------------------------------------------------------------- the opening */
+
+.sample-line {
+  display: inline-block;
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--brand-matcha-wash);
+}
+.result { display: grid; gap: var(--space-4) var(--space-12); margin-top: var(--space-6); }
+.account, .codes { color: var(--quiet); font: var(--type-body-small); }
+.account code { color: var(--brand-ink); }
+.lead { font: var(--type-title); letter-spacing: var(--type-title-letter-spacing); text-wrap: balance; }
+.said > * + * { margin-top: var(--space-3); }
+.said > p { max-width: var(--measure); }
+.counts { list-style: none; }
+.counts a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* ---------------------------------------------------------------- the blocks */
+
+.body { margin-top: var(--space-8); }
+.block { border-top: 1px solid var(--brand-ink); padding: var(--space-4) 0 var(--space-12); scroll-margin-top: 0; }
+.blocks > .block:last-child { padding-bottom: 0; }
+.block > h2 { margin-bottom: var(--space-4); }
+.col { min-width: 0; }
+.col > p { max-width: var(--measure); }
+.col > p + p { margin-top: var(--space-3); }
+.col > p + .fold, .col > p + .closed-rows { margin-top: var(--space-4); }
+
+/* ---------------------------------------------------------------- a problem */
+
+.problem h3 {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: var(--gutter-gap);
+  align-items: baseline;
+}
+.n { color: var(--brand-olive); font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.first h3, .full .n { font: var(--type-title); letter-spacing: var(--type-title-letter-spacing); }
+.full h3 { font: var(--type-title); font-size: var(--middle); letter-spacing: 0; }
+.alone h3 { display: block; }
+.first .n { font: var(--type-display); letter-spacing: 0; line-height: 1; }
+
+.facts { margin-top: var(--space-3); }
+.fact, .how { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); column-gap: var(--gutter-gap); align-items: baseline; }
+.fact + .fact { margin-top: var(--space-2); }
+.facts dt { font: var(--type-body-small); font-weight: 600; color: var(--quiet); }
+.facts dd { max-width: var(--measure); }
+/* the part to do: a white box as wide as the problem. Its text keeps the text edge of the lines above */
+.how {
+  --in: var(--space-4);
+  grid-template-columns: calc(var(--gutter) - var(--in) - 1px) minmax(0, 1fr);
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--in);
+  background: var(--brand-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.how dt { color: var(--brand-ink); }
+.problem .note, .problem p { margin: var(--space-3) 0 0 calc(var(--gutter) + var(--gutter-gap)); max-width: var(--measure); color: var(--quiet); font: var(--type-body-small); }
+
+.first {
+  --bleed: var(--space-6);
+  margin: var(--space-1) calc(-1 * var(--bleed)) 0;
+  --inside: calc(var(--bleed) - 2px);
+  padding: var(--space-5) var(--inside);
+  border: 2px solid var(--brand-ink);
+  border-radius: var(--radius-card);
+}
+.full { padding-top: var(--space-6); scroll-margin-top: 0; }
+.first + .full { margin-top: var(--space-4); }
+.full + .full { margin-top: var(--space-8); border-top: 1px solid var(--border); }
+.first { scroll-margin-top: var(--space-4); }
+/* in problem 1 the frame is the box's two sides: the white runs from edge to edge, and no card sits in a card */
+.first .how {
+  --in: calc(var(--bleed) - 2px);
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  margin-inline: calc(-1 * var(--in));
+  border-width: 1px 0;
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------- what is closed */
+
+summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--space-6);
+  column-gap: var(--space-3);
+  align-items: center;
+  min-height: var(--tap);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; content: "+" / ""; grid-column: 2; grid-row: 1; justify-self: end; color: var(--brand-olive); font: var(--type-title); line-height: 1; }
+[open] > summary::after { content: "\2212"; content: "\2212" / ""; }
+summary:hover > h3, summary:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.fold, .closed { border-top: 1px solid var(--border); }
+.fold:last-child, .closed:last-child { border-bottom: 1px solid var(--border); }
+/* a block that is one closed line needs no rule of its own */
+.ok .fold { border: 0; }
+.ok .fold > summary { min-height: 0; padding: 0; }
+.ok .fold > ul { padding: var(--space-4) 0 0; }
+.fold > ul { padding-bottom: var(--space-5); }
+.fold > ul:not(.rows) { padding-left: var(--space-5); max-width: calc(var(--measure) + var(--space-5)); }
+.fold > ul:not(.rows) li + li { margin-top: var(--space-2); }
+.fold li::marker { color: var(--brand-olive); }
+
+.closed > summary { row-gap: 0; padding: var(--space-3) 0; }
+.closed > summary::after { align-self: start; line-height: var(--space-6); }
+/* where, on the closed row: one line, cut; the whole of it is in the detail */
+.w {
+  grid-column: 1;
+  margin-left: calc(var(--gutter) + var(--gutter-gap));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--quiet);
+  font: var(--type-body-small);
+}
+.w code { padding: 0; background: none; }
+[open] > summary .w { display: none; }
+.detail { padding-bottom: var(--space-6); }
+.detail .facts { margin-top: 0; }
+
+/* ---------------------------------------------------------------- the problem picked in the list: screen only */
+
+/* A pale ground behind the whole problem, so its title, where, why and how read as one block. It is drawn behind and
+   past the text's edges: nothing moves. The frame stays on problem 1. The page's address says which problem it is,
+   so no script is needed, and the next link takes the ground with it. */
+@media screen {
+  .problem { --picked: color-mix(in oklab, var(--brand-matcha-wash) 55%, var(--brand-ground)); }
+  .full, .closed { position: relative; isolation: isolate; }
+  .full:target::after, .closed:has(> .target:target)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-1 * var(--picked-out));
+    background: var(--picked);
+    border-radius: var(--radius-card);
+  }
+  .full:target::after { bottom: calc(-1 * var(--space-4)); }
+  .first:target { background: var(--picked); }
+  /* a name on the pale ground turns white, or it would not show; in the white box it keeps its own */
+  :where(.problem:target, .closed:has(> .target:target)) code { background: var(--brand-surface); }
+  :where(.problem:target, .closed:has(> .target:target)) .how code { background: var(--brand-matcha-wash); }
+}
+
+/* ---------------------------------------------------------------- passed, not checked: the word says which */
+
+.rows { list-style: none; }
+.rows > li { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); column-gap: var(--gutter-gap); align-items: baseline; }
+.rows > li > :last-child { max-width: var(--measure); }
+.fold .rows > li + li { margin-top: var(--space-2); }
+.status { font: var(--type-body-small); font-weight: 600; }
+.fine { color: var(--success); }
+.not-checked { color: var(--brand-ink); }
+.unread > li + li { margin-top: var(--space-5); }
+.unread p { margin-top: var(--space-1); color: var(--quiet); }
+.unread p::first-letter { text-transform: uppercase; }
+.unread p code { color: var(--brand-ink); }
+
+/* ---------------------------------------------------------------- the list of problems */
+
+.order ol { list-style: none; }
+.order a { display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); column-gap: var(--space-1); padding: var(--space-1) 0; color: var(--quiet); font: var(--type-body-small); }
+.order a:hover { color: var(--brand-ink); }
+.order .n { color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.order .next { margin-top: var(--space-3); }
+.order-name { margin-bottom: var(--space-2); font: var(--type-body-small); font-weight: 600; }
+.side { display: none; }
+.line { margin-bottom: var(--space-4); }
+.line details { border-block: 1px solid var(--border); }
+.line summary { color: var(--quiet); font: var(--type-body-small); font-weight: 600; }
+.line ol { padding-bottom: var(--space-3); }
+
+/* ---------------------------------------------------------------- wider: the list goes beside the page */
+
+@media screen and (min-width: 960px) {
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) var(--size-sidebar); column-gap: var(--space-12); }
+  .blocks { grid-column: 1; grid-row: 1; min-width: 0; }
+  .side { display: block; grid-column: 2; grid-row: 1; align-self: start; border-top: 1px solid var(--border); padding-top: var(--space-4); }
+  /* stays in view when the window holds all of it; in a shorter one its top is so far up that it never sticks */
+  .stays { position: sticky; top: min(0px, (100vh - var(--lines) * var(--space-5) - var(--rows) * var(--space-2) - var(--space-16)) * 9999); }
+  .line { display: none; }
+  .result { grid-template-columns: minmax(0, 1fr) var(--size-sidebar); }
+  .account { grid-column: 1; }
+  .said { grid-column: 1; }
+  .codes { grid-column: 2; grid-row: 2; }
+}
+
+/* ---------------------------------------------------------------- wide: the blocks' names go in the margin */
+
+@media screen and (min-width: 1200px) {
+  .result { grid-template-columns: var(--margin-col) minmax(0, 1fr) var(--size-sidebar); }
+  .account { grid-column: 1; grid-row: 1; padding-top: var(--space-1); }
+  .said { grid-column: 2; grid-row: 1; }
+  .codes { grid-column: 3; grid-row: 1; padding-top: var(--space-1); }
+  .block { display: grid; grid-template-columns: var(--margin-col) minmax(0, 1fr); column-gap: var(--space-12); }
+  .block > h2 { position: sticky; top: var(--space-4); align-self: start; font-size: var(--middle); letter-spacing: 0; }
+}
+
+/* ---------------------------------------------------------------- a phone: labels go above their text */
+
+@media screen and (max-width: 640px) {
+  :root { --tap: var(--size-touch); --gutter: var(--space-8); --gutter-gap: var(--space-2); }
+  main { padding: var(--space-5) var(--space-5) var(--space-16); }
+  h1 { font-size: calc(var(--space-5) * 1.5); }
+  .result { margin-top: var(--space-4); gap: var(--space-3); }
+  .body { margin-top: var(--space-5); }
+  .block { padding: var(--space-3) 0 var(--space-8); }
+  .block > h2 { margin-bottom: var(--space-3); }
+  .counts a { min-height: var(--size-touch); }
+  .said > .counts { margin-top: var(--space-1); }
+  .fact, .how { display: block; }
+  .how { padding: var(--space-3) var(--space-3) var(--space-4); }
+  .problem .note, .problem p { margin-left: 0; }
+  :root { --picked-out: var(--space-3); }
+  .first { --bleed: var(--space-3); padding-block: var(--space-4); }
+  .first .how { padding-inline: var(--in); }
+  .unread > li { display: block; }
+  .fold .rows > li { grid-template-columns: var(--space-16) minmax(0, 1fr); column-gap: 0; }
+  .order a { min-height: var(--size-touch); align-content: center; padding: var(--space-2) 0; }
+  .line { margin-bottom: var(--space-3); }
+  .ok .fold > summary { min-height: var(--tap); }
+  .ok { padding-bottom: var(--space-4); }
+  .block.ok > h2 { margin-bottom: var(--space-2); }
+}
+
+/* ---------------------------------------------------------------- the lists printed at the end: paper only */
+
+@media screen { .blocks .on-paper { display: none; } }
+
+/* ---------------------------------------------------------------- A4: every fold open, no list, page numbers */
+
+/* the frame of problem 1 hangs in the margin, as on screen, so the page's own margin is narrower by as much */
+@page {
+  size: A4;
+  margin: 13mm 8mm 16mm;
+  @bottom-right { content: counter(page) " / " counter(pages); padding-right: var(--space-6); font: var(--type-body-small); color: var(--brand-ink-secondary); }
+}
+@media print {
+  /* 14 px is 10.5 points on paper */
+  :root { --type-body: var(--type-body-small); --tap: var(--space-6); --measure: 62ch; }
+  html, body { background: none; }
+  main { max-width: none; padding: 0 var(--space-6); }
+  h1 { font-size: calc(var(--space-5) * 1.5); }
+  a { color: inherit; }
+  .order, summary::after, .w, .ok summary { display: none; }
+  details::details-content { content-visibility: visible; block-size: auto; }
+
+  .sample-line { margin-top: var(--space-2); }
+  .result, .body { margin-top: var(--space-3); }
+  .result { gap: var(--space-2); }
+  .said > * + * { margin-top: var(--space-1); }
+  .counts li { display: inline; }
+  .counts a { display: inline; }
+  .block { padding: var(--space-3) 0 var(--space-5); }
+  .block > h2 { margin-bottom: var(--space-2); }
+
+  .first { padding-block: var(--space-3); }
+  .full, .first + .full, .full + .full { margin-top: var(--space-4); padding-top: var(--space-3); }
+  .first + .full { margin-top: 0; }
+  .facts, .detail .facts { margin-top: var(--space-1); }
+  .fact + .fact { margin-top: var(--space-1); }
+  .how { margin-top: var(--space-2); padding-block: var(--space-2); }
+  .problem .note, .problem p { margin-top: var(--space-2); }
+  .closed > summary { padding: var(--space-2) 0 0; }
+  .detail { padding-bottom: var(--space-3); }
+  .fold > ul { padding-bottom: var(--space-3); }
+  .ok .fold > ul { padding: 0; }
+  .fold > ul:not(.rows) li + li, .fold .rows > li + li { margin-top: var(--space-1); }
+  .unread > li + li { margin-top: var(--space-3); }
+  /* the rule goes with the name under it, never alone at the foot of a page */
+  .fold, .fold:last-child, .closed:last-child { border: 0; }
+  .fold > summary { border-top: 1px solid var(--border); }
+
+  /* a long history: its names and numbers stay in their place, its lists are printed at the end */
+  .listed-last .fold > ul { display: none; }
+  .listed-last .fold > summary { min-height: 0; padding: 0; border: 0; }
+  .col > p + .fold { margin-top: var(--space-2); }
+  .history h3 { font: var(--type-body); font-family: var(--font-display); font-weight: 600; }
+  .history ul { margin: var(--space-1) 0 var(--space-4); padding-left: var(--space-5); }
+  .history li::marker { color: var(--brand-olive); }
+
+  /* a page ends between two items: a problem, a theme of questions, a line of a list */
+  .first, .full, .closed, .rows > li, li, .since .fold, .deeper .fold, .col > p { break-inside: avoid; }
+  h1, h2, h3, summary, .rest .col > p, .deeper .col > p { break-after: avoid; }
+  .block.review { break-inside: avoid; }
+  li:last-child { break-before: avoid; }
+  /* longer than a page, it has to be cut: each part keeps its whole frame */
+  .first, .how { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+}

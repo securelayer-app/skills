@@ -1,0 +1,105 @@
+# A required status check on main, beside plugin-allowlist. It fails a pull
+# request when one of its commits, its title or its description breaks the
+# repository's first rule: every commit reads as the owner's own, with no
+# co-author trailer, no line crediting a tool or a model, and no author or
+# committer that names one or is a bot. It also fails on a reference into
+# another repository (owner/repo#number). Naming what the plugin is for
+# ("account check skill for Claude Code") passes.
+# The title and description reach the script through env only. The rules are a
+# copy of the ones the release command's git hooks run.
+name: release-rules
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  release-rules:
+    name: release-rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request with the base branch history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: release-rules
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base="origin/${GITHUB_BASE_REF}"
+          # --- release rules, generated from release-rules.mjs; do not edit by hand ---
+          problems=0
+          release_rule() {
+            echo "release-rules: $1"
+            problems=$((problems + 1))
+          }
+          message_rules=(
+            'co-author trailer' '^[ ]*co-authored-by[ ]*:'
+            'credit trailer' '^[ ]*(assisted|generated|written|created|authored|made|helped|ai-assisted|co-developed)-by[ ]*:'
+            'credits a tool or a model' '(^|[^a-z0-9])(generated|written|created|authored|co-authored|assisted|made|built|drafted|produced|coded|powered)([ ]+[^ ]+){0,3}[ ]+(with|by|using|via)[ ]+([^ ]+[ ]+){0,2}[[(]?(claude|anthropic|chatgpt|gpt|openai|copilot|codex|cursor|gemini|bard|devin|aider|windsurf|codeium|tabnine|codewhisperer|amazon q|sonnet|opus|haiku|fable|mistral|llama|deepseek|grok|ai|llm|language model)([^a-z0-9]|$)'
+            'cross-repository reference' '[a-z0-9_.-]+/[a-z0-9_.-]+#[0-9]+'
+            'link into a repository' 'github\.com/[a-z0-9_.-]+/[a-z0-9_.-]+/(issues|pull|discussions|blob|tree|commit)/'
+          )
+          identity_rules=(
+            'names a tool or a model' '(^|[^a-z0-9.])(claude|anthropic|chatgpt|gpt|openai|copilot|codex|cursor|gemini|bard|devin|aider|windsurf|codeium|tabnine|codewhisperer|amazon q|sonnet|opus|haiku|fable|mistral|llama|deepseek|grok|ai|llm|language model)([^a-z0-9]|$)'
+            'is a bot' '\[bot\]'
+            'is a tool address' '(noreply@anthropic\.com|@anthropic\.com|@openai\.com)'
+          )
+          robot='🤖'
+          check_text() {
+            local label="$1" file i hit
+            file="$(mktemp)"
+            tr '\t' ' ' < "$2" > "$file"
+            for ((i = 0; i < ${#message_rules[@]}; i += 2)); do
+              while IFS= read -r hit; do
+                if [ -n "$hit" ]; then release_rule "$label line ${hit%%:*}: ${message_rules[i]}: ${hit#*:}"; fi
+              done <<< "$(LC_ALL=C grep -Ein -e "${message_rules[i + 1]}" -- "$file" || true)"
+            done
+            while IFS= read -r hit; do
+              if [ -n "$hit" ]; then release_rule "$label line ${hit%%:*}: robot emoji: ${hit#*:}"; fi
+            done <<< "$(LC_ALL=C grep -Fn -e "$robot" -- "$file" || true)"
+            rm -f "$file"
+          }
+          check_ident() {
+            local who="$1" name="$2" email="$3" part i
+            if [ -z "$name" ] || [ -z "$email" ]; then release_rule "$who: empty name or e-mail"; fi
+            for part in "$name" "$email"; do
+              for ((i = 0; i < ${#identity_rules[@]}; i += 2)); do
+                if printf '%s\n' "$part" | tr '\t' ' ' | LC_ALL=C grep -Eiq -e "${identity_rules[i + 1]}"; then
+                  release_rule "$who \"$part\" ${identity_rules[i]}"
+                fi
+              done
+            done
+          }
+          # --- end of release rules ---
+
+          work="$(mktemp -d)"
+          # The title and the description come from the event through env, never
+          # expanded into this script, and are read as they are now (edits included).
+          printf '%s\n' "$PR_TITLE" | tr -d '\r' > "$work/title"
+          printf '%s\n' "$PR_BODY" | tr -d '\r' > "$work/body"
+          check_text "pull request title" "$work/title"
+          check_text "pull request description" "$work/body"
+
+          count=0
+          for c in $(git rev-list "$base..$HEAD_SHA"); do
+            count=$((count + 1))
+            git log -1 --format=%B "$c" > "$work/msg"
+            check_text "commit ${c:0:12} message" "$work/msg"
+            check_ident "commit ${c:0:12} author" "$(git log -1 --format=%an "$c")" "$(git log -1 --format=%ae "$c")"
+            check_ident "commit ${c:0:12} committer" "$(git log -1 --format=%cn "$c")" "$(git log -1 --format=%ce "$c")"
+          done
+
+          if [ "$problems" -gt 0 ]; then
+            echo "::error::release-rules: $problems problem(s). Every commit reads as the owner's own: no co-author trailer, no line crediting a tool or a model, no bot or tool as author or committer, no reference into another repository. The same holds for the pull request's title and description."
+            exit 1
+          fi
+          echo "release-rules: $count commit(s), the title and the description follow the rules"
